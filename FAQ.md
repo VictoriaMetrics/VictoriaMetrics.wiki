@@ -55,6 +55,6 @@
 
   A: It is in a private repository. We are planning to open source VictoriaMetrics core in the future.
 
-* Q: _Do you look for investors?_
+* Q: _Are you looking for investors?_
 
   A: Yes. [Mail us](mailto:info@victoriametrics.com) if you are interested in.
