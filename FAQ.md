@@ -3,6 +3,11 @@
   A: Providing the best remote storage solution for Prometheus.
 
 
+* Q: _Which clients do you target?_
+
+  A: Prometheus users who don't want to bother about Prometheus' local storage maintenance burden - backups, replication, capacity planning, scalability, etc.
+
+
 * Q: _How does VictoriaMetrics compare to other clustered TSDBs with [PromQL](https://prometheus.io/docs/prometheus/latest/querying/basics/) support such as [M3 from Uber](https://eng.uber.com/m3/), [Thanos](https://github.com/improbable-eng/thanos), [Cortex](https://github.com/cortexproject/cortex), etc.?_
 
   A: VictoriaMetrics is simpler, faster and provides [useful extensions for PromQL](ExtendedPromQL). The simplicity is twofold:
@@ -49,3 +54,7 @@
 * Q: _Where is the source code of VictoriaMetrics?_
 
   A: It is in a private repository. We are planning to open source VictoriaMetrics core in the future.
+
+* Q: _Do you look for investors?_
+
+  A: Yes. [Mail us](mailto:info@victoriametrics.com) if you are interested in.
