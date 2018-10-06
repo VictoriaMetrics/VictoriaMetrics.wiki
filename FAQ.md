@@ -5,7 +5,7 @@
 
 * Q: _Which clients do you target?_
 
-  A: Prometheus users who don't want to bother about Prometheus' local storage maintenance burden - backups, replication, capacity planning, scalability, etc.
+  A: Prometheus users who don't want to bother with Prometheus' local storage maintenance burden - backups, replication, capacity planning, scalability, etc.
 
 
 * Q: _How does VictoriaMetrics compare to other clustered TSDBs on top of Prometheus such as [M3 from Uber](https://eng.uber.com/m3/), [Thanos](https://github.com/improbable-eng/thanos), [Cortex](https://github.com/cortexproject/cortex), etc.?_
