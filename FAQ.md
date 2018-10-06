@@ -1,6 +1,6 @@
 * Q: _What is the main purpose of VictoriaMetrics?_
 
-  A: Providing the best remote storage solution for Prometheus.
+  A: Providing the best remote storage solution for [Prometheus](https://prometheus.io/).
 
 
 * Q: _Which clients do you target?_
