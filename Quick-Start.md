@@ -1,5 +1,3 @@
-Quick Start
-
 1. Go to [VictoriaMetrics](https://victoriametrics.com).
 2. Log in with either Google account or Github account. New account will be created for you.
 3. Click the `default acc.` in order to go to `Projects` page for this account.
