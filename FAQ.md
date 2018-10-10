@@ -27,7 +27,7 @@
 
 * Q: _How does VictoriaMetrics compare to [InfluxDB](https://www.influxdata.com/time-series-platform/influxdb/)?_
 
-  A: VictoriaMetrics doesn't [eat your RAM](https://github.com/influxdata/influxdb/search?q=high+memory+usage&type=Issues) and [data](https://github.com/influxdata/influxdb/search?q=data+loss&type=Issues). Additionally it is much simpler and provides much better query language - [extended PromQL](ExtendedPromQL).
+  A: VictoriaMetrics doesn't [eat your RAM](https://github.com/influxdata/influxdb/search?q=high+memory+usage&type=Issues) and [data](https://github.com/influxdata/influxdb/search?q=data+loss&type=Issues). Additionally it is simpler and provides better query language - [extended PromQL](ExtendedPromQL).
 
 
 * Q: _How does VictoriaMetrics compare to [TimescaleDB](https://www.timescale.com/)?_
