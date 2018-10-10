@@ -46,7 +46,7 @@
      - Time series values pushed into VictoriaMetrics. The pricing will depend on data retention and precision - longer retention and higher precision cost more.
      - Time series values scanned during queries.
      - Outgoing bandwidth used for query results.
-     - The number of unique timeseries.
+     - The number of stored unique timeseries.
 
      The pricing will be the lowest on the market thanks to highly optimized VictoriaMetrics core.
 
