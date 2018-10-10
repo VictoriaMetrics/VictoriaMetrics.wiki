@@ -8,6 +8,16 @@
   A: Prometheus users who don't want to bother with Prometheus' local storage maintenance burden - backups, replication, capacity planning, scalability, etc.
 
 
+* Q: _How to start using VictoriaMetrics?_
+
+  A: See [Quick Start](Quick-Start)
+
+
+* Q: _Is it safe to enable [remote write storage](https://prometheus.io/docs/operating/integrations/#remote-endpoints-and-storage) in Prometheus?_
+
+* A: Yes. Prometheus continues writing data to local storage after enabling remote storage write, so all the existing local storage data and new data will be available for querying via Prometheus as usual.
+
+
 * Q: _How does VictoriaMetrics compare to other clustered TSDBs on top of Prometheus such as [M3 from Uber](https://eng.uber.com/m3/), [Thanos](https://github.com/improbable-eng/thanos), [Cortex](https://github.com/cortexproject/cortex), etc.?_
 
   A: VictoriaMetrics is simpler, faster and provides [useful extensions for PromQL](ExtendedPromQL). The simplicity is twofold:
