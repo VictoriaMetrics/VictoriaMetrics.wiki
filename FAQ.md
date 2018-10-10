@@ -5,7 +5,9 @@
 
 * Q: _Which clients do you target?_
 
-  A: Prometheus users who don't want to bother with Prometheus' local storage maintenance burden - backups, replication, capacity planning, scalability, etc.
+  A: The following Prometheus users:
+  - Who don't want to bother with Prometheus' local storage maintenance burden - backups, replication, capacity planning, scalability, etc.
+  - Who want reducing costs for storing Prometheus data.
 
 
 * Q: _How to start using VictoriaMetrics?_
