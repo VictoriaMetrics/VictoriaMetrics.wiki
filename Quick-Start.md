@@ -1,5 +1,5 @@
 1. Go to [VictoriaMetrics](https://victoriametrics.com).
-2. Log in with either Google account or Github account. New account will be created for you.
+2. Log in with either Google account or Github account. The associated VictoriaMetrics account will be created for you.
 3. Click the `default acc.` in order to go to `Projects` page for this account.
 4. Click the `Create` button in order to create new project.
 5. Give your project a name, choose desired retention and precision, then click `Create`. Lower retention and lower precision cost less, since they require less storage.
