@@ -8,6 +8,6 @@
     ```
     kill -HUP `pidof prometheus`
     ```
-    Prometheus continues writing data into local storage after adding `remote_write` section into config. So your local data won't be lost after enabling VictoriaMetrics remote storage.
+    Prometheus continues writing data into local storage after adding `remote_write` section into config. So your local data isn't lost after enabling VictoriaMetrics remote storage.
 8. Create new [datasource in Grafana for Prometheus](http://docs.grafana.org/features/datasources/prometheus/) using the corresponding url from `Tokens` page.
 9. Switch to new datasource and explore graphs built from your data stored in VictoriaMetrics.
