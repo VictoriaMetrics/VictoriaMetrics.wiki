@@ -10,7 +10,7 @@
 
 * Q: _How to start using VictoriaMetrics?_
 
-  A: See [Quick Start](Quick-Start)
+  A: See [Quick Start](Quick-Start).
 
 
 * Q: _Is it safe to enable [remote write storage](https://prometheus.io/docs/operating/integrations/#remote-endpoints-and-storage) in Prometheus?_
