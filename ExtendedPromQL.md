@@ -18,4 +18,5 @@ VictoriaMetrics supports [standard PromQL](https://prometheus.io/docs/prometheus
 - `running_` functions - `running_sum`, `running_min`, `running_max`, `running_avg` - for calculating [running values](https://en.wikipedia.org/wiki/Running_total) on the selected time range.
 - `range_` functions - `range_sum`, `range_min`, `range_max`, `range_avg`, `range_first`, `range_last` - for calculating global value over the selected time range.
 - `smooth_exponential(q, sf)` - smooths `q` using [exponential moving average](https://en.wikipedia.org/wiki/Moving_average#Exponential_moving_average) with the given smooth factor `sf`.
-- `remove_resets(m)` - removes counter resets for `m`.
+- `remove_resets(q)` - removes counter resets for `q`.
+- `sin(q)`, `cos(q)` and `pi()` - trigonometric functions.
