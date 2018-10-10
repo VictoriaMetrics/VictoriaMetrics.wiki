@@ -17,7 +17,7 @@
 
 * Q: _Is it safe to enable [remote write storage](https://prometheus.io/docs/operating/integrations/#remote-endpoints-and-storage) in Prometheus?_
 
-* A: Yes. Prometheus continues writing data to local storage after enabling remote storage write, so all the existing local storage data and new data will be available for querying via Prometheus as usual.
+* A: Yes. Prometheus continues writing data to local storage after enabling remote storage write, so all the existing local storage data and new data is available for querying via Prometheus as usual.
 
 
 * Q: _How does VictoriaMetrics compare to other clustered TSDBs on top of Prometheus such as [M3 from Uber](https://eng.uber.com/m3/), [Thanos](https://github.com/improbable-eng/thanos), [Cortex](https://github.com/cortexproject/cortex), etc.?_
