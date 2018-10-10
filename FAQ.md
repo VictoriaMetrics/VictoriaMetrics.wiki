@@ -7,7 +7,7 @@
 
   A: The following Prometheus users:
   - Who don't want to bother with Prometheus' local storage maintenance burden - backups, replication, capacity planning, scalability, etc.
-  - Who want reducing costs for storing Prometheus data.
+  - Who want reducing costs for storing huge amounts of Prometheus data.
 
 
 * Q: _How to start using VictoriaMetrics?_
