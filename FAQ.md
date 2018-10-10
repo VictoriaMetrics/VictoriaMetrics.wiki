@@ -43,7 +43,7 @@
 * Q: _What is the pricing for VictoriaMetrics?_
 
   A: The pricing model will be `pay as you go`. The following resources will be paid:
-     - Time series values pushed into VictoriaMetrics. The pricing will depend on data retention - longer retention costs higher.
+     - Time series values pushed into VictoriaMetrics. The pricing will depend on data retention and precision - longer retention and higher precision cost more.
      - Time series values scanned during queries.
      - Outgoing bandwidth used for query results.
      - The number of unique timeseries.
