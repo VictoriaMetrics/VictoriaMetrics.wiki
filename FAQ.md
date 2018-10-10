@@ -57,7 +57,7 @@
      - Outgoing bandwidth used for query results.
      - The number of stored unique timeseries.
 
-     The pricing will be the lowest on the market thanks to highly optimized VictoriaMetrics core.
+     The pricing will be the lowest on the market thanks to optimized VictoriaMetrics core.
 
 
 * Q: _Which hosting does VictoriaMetrics use?_
