@@ -1,55 +1,55 @@
-#### What is the main purpose of VictoriaMetrics?
+### What is the main purpose of VictoriaMetrics?
 
 To provide the best [remote storage](https://prometheus.io/docs/operating/integrations/#remote-endpoints-and-storage) solution for [Prometheus](https://prometheus.io/).
 
 
-#### Which clients do you target?
+### Which clients do you target?
 
 The following Prometheus users may be interested in VictoriaMetrics:
 - Users who don't want to bother with Prometheus' local storage maintenance burden - backups, replication, capacity planning, scalability, etc.
 - Users who want reducing costs for storing huge amounts of Prometheus data.
 
 
-#### How to start using VictoriaMetrics?
+### How to start using VictoriaMetrics?
 
 See [Quick Start](Quick-Start).
 
 
-#### Is it safe to enable [remote write storage](https://prometheus.io/docs/operating/integrations/#remote-endpoints-and-storage) in Prometheus?
+### Is it safe to enable [remote write storage](https://prometheus.io/docs/operating/integrations/#remote-endpoints-and-storage) in Prometheus?
 
 Yes. Prometheus continues writing data to local storage after enabling remote storage write, so all the existing local storage data and new data is available for querying via Prometheus as usual.
 
 
-#### How does VictoriaMetrics compare to other clustered TSDBs on top of Prometheus such as [M3 from Uber](https://eng.uber.com/m3/), [Thanos](https://github.com/improbable-eng/thanos), [Cortex](https://github.com/cortexproject/cortex), etc.?
+### How does VictoriaMetrics compare to other clustered TSDBs on top of Prometheus such as [M3 from Uber](https://eng.uber.com/m3/), [Thanos](https://github.com/improbable-eng/thanos), [Cortex](https://github.com/cortexproject/cortex), etc.?
 
 VictoriaMetrics is simpler, faster and provides [useful extensions for PromQL](ExtendedPromQL). The simplicity is twofold:
 - It is simpler for our clients - just copy-n-paste [the provided URLs](Quick-Start) for [Prometheus remote_write API](https://prometheus.io/docs/prometheus/latest/configuration/configuration/#%3Cremote_write%3E) and [Grafana datasource for Prometheus](http://docs.grafana.org/features/datasources/prometheus/) and that's it! There is no more headache about management, replication, backups, scalability and capacity planning for Prometheus local storage or third-party [sidecars](https://github.com/improbable-eng/thanos/blob/master/docs/components/sidecar.md).
 - VictoriaMetrics has simpler architecture, which means less bugs and more useful features in a long run comparing to competing TSDBs.
 
 
-#### How does VictoriaMetrics compare to [InfluxDB](https://www.influxdata.com/time-series-platform/influxdb/)?
+### How does VictoriaMetrics compare to [InfluxDB](https://www.influxdata.com/time-series-platform/influxdb/)?
 
 VictoriaMetrics doesn't [eat your RAM](https://github.com/influxdata/influxdb/search?q=high+memory+usage&type=Issues) and [data](https://github.com/influxdata/influxdb/search?q=data+loss&type=Issues). Additionally it is simpler and provides better query language - [extended PromQL](ExtendedPromQL).
 
 
-#### How does VictoriaMetrics compare to [TimescaleDB](https://www.timescale.com/)?
+### How does VictoriaMetrics compare to [TimescaleDB](https://www.timescale.com/)?
 
 TimescaleDB insists on using SQL as a query language. While SQL is more powerful than the [extended PromQL](ExtendedPromQL), this power is rarely required during typical TSDB usage. Real-world queries usually look simpler when written in PromQL than in SQL.
 
 
-#### Does VictoriaMetrics use Prometheus technologies like other clustered TSDBs built on top of Prometheus such as [M3 from Uber](https://eng.uber.com/m3/), [Thanos](https://github.com/improbable-eng/thanos), [Cortex](https://github.com/cortexproject/cortex)?
+### Does VictoriaMetrics use Prometheus technologies like other clustered TSDBs built on top of Prometheus such as [M3 from Uber](https://eng.uber.com/m3/), [Thanos](https://github.com/improbable-eng/thanos), [Cortex](https://github.com/cortexproject/cortex)?
 
 No. VictoriaMetrics core is written in Go from scratch by [fasthttp](https://github.com/valyala/fasthttp) [author](https://github.com/valyala). The architecture is optimized for storing and querying large amounts of timeseries data with high cardinality. VictoriaMetrics storage uses [certain ideas from ClickHouse](https://clickhouse.yandex/). Special thanks to [Alexey Milovidov](https://github.com/alexey-milovidov).
 
 
-#### Are there performance comparisons with other solutions?
+### Are there performance comparisons with other solutions?
 
 We modified [tsbs benchmark from TimescaleDB](https://blog.timescale.com/time-series-database-benchmarks-timescaledb-influxdb-cassandra-mongodb-bc702b72927e) and run single-server performance tests for VictoriaMetrics, TimescaleDB and InfluxDB. Results are available [here](https://docs.google.com/spreadsheets/d/158AAsLMlGZ72D4MHfSdru_9dt3jpHymqo8Up_vp3LfU/edit?usp=sharing). In short, VictoriaMetrics is up to `8x` faster than TimescaleDB and InfluxDB on heavy queries when run on the same hardware. Additionally, it uses `1/70th` of storage space for test data comparing to TimescaleDB.
 
 Please note that VictoriaMetrics perfectly scales on multiple instances, so it should achieve `Nx` better throughput on `N` instances comparing to a single instance.
 
 
-#### What is the pricing for VictoriaMetrics?
+### What is the pricing for VictoriaMetrics?
 
 The pricing model will be `pay as you go`. The following resources will be paid:
 - Time series values pushed into VictoriaMetrics. The pricing will depend on data retention and precision - longer retention and higher precision cost more.
@@ -60,20 +60,20 @@ The pricing model will be `pay as you go`. The following resources will be paid:
 The pricing will be the lowest on the market thanks to optimized VictoriaMetrics core.
 
 
-#### Which hosting does VictoriaMetrics use?
+### Which hosting does VictoriaMetrics use?
 
 VictoriaMetrics is hosted in [Google Cloud](https://cloud.google.com/).
 
 
-#### How to report bugs and feature requests?
+### How to report bugs and feature requests?
 
 Report bugs and feature requests [here](https://github.com/VictoriaMetrics/VictoriaMetrics/issues/new).
 
 
-#### Where is the source code of VictoriaMetrics?
+### Where is the source code of VictoriaMetrics?
 
 It is in a private repository. We are planning to open source VictoriaMetrics core in the future.
 
-#### Are you looking for investors?
+### Are you looking for investors?
 
 Yes. [Mail us](mailto:info@victoriametrics.com) if you are interested in.
