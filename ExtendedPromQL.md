@@ -14,7 +14,7 @@ VictoriaMetrics supports [standard PromQL](https://prometheus.io/docs/prometheus
 - `step()` function for returning the step in seconds used in the query.
 - `start()` and `end()` functions for returning the start and end timestamps of the `[start ... end]` range used in the query.
 - `integrate(m[d])` for returning integral over the given duration `d` for the given metric `m`.
-- `sintegrate(q)` - for calculating integral for `q` over the selected step.
+- Step functions - `srate`, `sdelta`, `sincrease`, `sderiv`, `sintegrate` - for calculating the corresponding values over [instant vectors](https://prometheus.io/docs/prometheus/latest/querying/basics/#instant-vector-selectors) instead of [range vectors](https://prometheus.io/docs/prometheus/latest/querying/basics/#range-vector-selectors).
 - `ideriv(m)` - for calculating `instant` derivative for `m`.
 - `running_` functions - `running_sum`, `running_min`, `running_max`, `running_avg` - for calculating [running values](https://en.wikipedia.org/wiki/Running_total) on the selected time range.
 - `range_` functions - `range_sum`, `range_min`, `range_max`, `range_avg`, `range_first`, `range_last` - for calculating global value over the selected time range.
