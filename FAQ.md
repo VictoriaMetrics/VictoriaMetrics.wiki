@@ -7,6 +7,7 @@ To provide the best [remote storage](https://prometheus.io/docs/operating/integr
 
 The following Prometheus users may be interested in VictoriaMetrics:
 - Users who don't want to bother with Prometheus' local storage maintenance burden - backups, replication, capacity planning, scalability, etc.
+- Users who want performing arbitrary queries over metrics collected by multiple Prometheus instances.
 - Users who want reducing costs for storing huge amounts of Prometheus data.
 
 
