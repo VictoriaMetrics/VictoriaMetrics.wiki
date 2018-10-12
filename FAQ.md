@@ -61,11 +61,6 @@ The pricing model will be `pay as you go`. The following resources will be paid:
 The pricing will be the lowest on the market thanks to optimized VictoriaMetrics core.
 
 
-### Which hosting does VictoriaMetrics use?
-
-VictoriaMetrics is hosted in [Google Cloud](https://cloud.google.com/).
-
-
 ### How to report bugs and feature requests?
 
 Report bugs and feature requests [here](https://github.com/VictoriaMetrics/VictoriaMetrics/issues/new).
