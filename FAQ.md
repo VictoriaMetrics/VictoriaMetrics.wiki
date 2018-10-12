@@ -3,11 +3,23 @@
 To provide the best [remote storage](https://prometheus.io/docs/operating/integrations/#remote-endpoints-and-storage) solution for [Prometheus](https://prometheus.io/).
 
 
+### Which features does VictoriaMetrics have?
+
+VictoriaMetrics has the following features:
+- Simple configuration. Just copy-n-paste remote storage URL to Prometheus config and that's it! See [Quick Start](Quick-Start) for more info.
+- Reduced maintenance overhead. Prometheus local storage retention may be set to the minimum possible value - `--storage.tsdb.retention=2h` - when using VictoriaMetrics remote storage. This effectively makes Prometheus stateless, so it may be run as a stateless service in Kubernetes / Docker.
+- Wide range of retention periods - from 1 month to 5 years. Users may create different projects (aka `storage namespaces`) with different retention periods.
+- Full [PromQL](https://prometheus.io/docs/prometheus/latest/querying/basics/) support. Additionally, VictoriaMetrics extends PromQL with useful features. See [Extended PromQL](ExtendedPromQL) for more details.
+- Fast query engine. It excels on heavy queries over thousands of timeseries with millions of metric values.
+- The lowest price on the market. We can afford this thanks to cost-effective VictoriaMetrics core and architecture.
+- The same remote storage URL may be used by multiple Prometheus instances collecting distinct metric sets, so all these metrics may be used in a single query (aka `global querying view`). This works ideally for multiple Prometheus instances located in different subnetworks / datacenters.
+
+
 ### Which clients do you target?
 
 The following Prometheus users may be interested in VictoriaMetrics:
 - Users who don't want to bother with Prometheus' local storage maintenance burden - backups, replication, capacity planning, scalability, etc.
-- Users who want performing arbitrary queries over metrics collected by multiple Prometheus instances.
+- Users with multiple Prometheus instances who want performing arbitrary queries over all the metrics collected by their Prometheus instances (aka `global querying view`).
 - Users who want reducing costs for storing huge amounts of Prometheus data.
 
 
@@ -58,7 +70,7 @@ The pricing model will be `pay as you go`. The following resources will be paid:
 - Outgoing bandwidth used for query results.
 - The number of stored unique timeseries.
 
-The pricing will be the lowest on the market thanks to optimized VictoriaMetrics core.
+The pricing will be the lowest on the market thanks to cost-optimized VictoriaMetrics core.
 
 
 ### How to report bugs and feature requests?
