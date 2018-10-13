@@ -75,6 +75,13 @@ The pricing model will be `pay as you go`. The following resources will be paid:
 The pricing will be the lowest on the market thanks to cost-optimized VictoriaMetrics core.
 
 
+### Why VictoriaMetrics doesn't support [Prometheus remote read API](https://prometheus.io/docs/prometheus/latest/configuration/configuration/#%3Cremote_read%3E)?
+
+Remote read API requires transferring all the raw data for all the metrics in the query over the given time range. For instance,
+if a query covers 1000 metrics with 10K values each, then the remote read API had to return `1000*10K`=10M metric values to Prometheus.
+This is slow and expensive.
+
+
 ### How to report bugs and feature requests?
 
 Report bugs and feature requests [here](https://github.com/VictoriaMetrics/VictoriaMetrics/issues/new).
