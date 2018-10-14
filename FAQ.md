@@ -82,6 +82,14 @@ if a query covers 1000 metrics with 10K values each, then the remote read API ha
 This is slow and expensive.
 
 
+### Does VictoriaMetrics deduplicate data from Prometheus instances scraping the same targets (aka `HA pairs`)?
+
+No. Data from all the Prometheus instances is saved in VictoriaMetrics without deduplication.
+It is difficult to deduplicate the data because of scrape times' jitter between Prometheus instances.
+
+We believe there is better approach - automatic failover on the Prometheus side. We are planning to create an open source app for this task.
+
+
 ### How to report bugs and feature requests?
 
 Report bugs and feature requests [here](https://github.com/VictoriaMetrics/VictoriaMetrics/issues/new).
