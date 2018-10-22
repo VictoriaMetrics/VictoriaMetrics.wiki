@@ -94,7 +94,8 @@ We believe there is better approach - automatic failover on the Prometheus side.
 
 Yes. VictoriaMetrics works only via HTTPS. Both remote write URL and the URL for Grafana datasource
 provide end-to-end encryption via HTTPS. These URLs embed a random 128-bit authorization key (auth token),
-which may be revoked (deleted) at any time. The revocation forbids access via the given URL.
+which may be revoked (deleted) at any time via web console. The revocation forbids access via the given URL.
+It is possible to create multiple auth tokens for the same project via web console.
 
 
 ### How to report bugs and feature requests?
