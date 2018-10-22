@@ -90,6 +90,13 @@ It is difficult to deduplicate the data because of scrape times' jitter between 
 We believe there is better approach - automatic failover on the Prometheus side. We are planning to create an open source app for this task.
 
 
+### Is VictoraMetrics secure?
+
+Yes. VictoriaMetrics works only via HTTPS. Both remote write URL and the URL for Grafana datasource
+provide end-to-end encryption via HTTPS. These URLs embed a random 128-bit authorization key (auth token),
+which may be revoked (deleted) at any time. The revocation forbids access via the given URL.
+
+
 ### How to report bugs and feature requests?
 
 Report bugs and feature requests [here](https://github.com/VictoriaMetrics/VictoriaMetrics/issues/new).
