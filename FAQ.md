@@ -1,6 +1,6 @@
 ### What is the main purpose of VictoriaMetrics?
 
-To provide the best [remote storage](https://prometheus.io/docs/operating/integrations/#remote-endpoints-and-storage) solution for [Prometheus](https://prometheus.io/).
+To provide the best long-term [remote storage](https://prometheus.io/docs/operating/integrations/#remote-endpoints-and-storage) solution for [Prometheus](https://prometheus.io/).
 
 
 ### Which features does VictoriaMetrics have?
