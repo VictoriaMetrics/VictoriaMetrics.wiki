@@ -1,4 +1,4 @@
-1. Go to [VictoriaMetrics](https://victoriametrics.com).
+1. Go to [VictoriaMetrics](https://victoriametrics.com/signIn).
 2. Log in with either Google account or Github account. The associated VictoriaMetrics account will be created for you.
 3. Click the `default acc.` in order to go to `Projects` page for this account.
 4. Click the `Create` button in order to create new project.
