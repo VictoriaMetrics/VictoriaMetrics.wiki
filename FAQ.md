@@ -15,6 +15,7 @@ VictoriaMetrics has the following features:
 - Fast query engine. It excels on heavy queries over thousands of metrics with millions of metric values.
 - The lowest price on the market. We can afford this thanks to cost-effective VictoriaMetrics core.
 - The same remote storage URL may be used by multiple Prometheus instances collecting distinct metric sets, so all these metrics may be used in a single query (aka `global querying view`). This works ideally for multiple Prometheus instances located in different subnetworks / datacenters.
+- VictoriaMetrics supports backfilling, i.e. it accepts datapoints from the past.
 
 
 ### Which clients do you target?
