@@ -12,3 +12,7 @@ Prominent features:
 * Optimized for storage with low iops (HDD and network storage in Amazon, Google Cloud, Microsoft Azure, etc).
 * Easy backups from [instant snapshots](https://medium.com/@valyala/how-victoriametrics-makes-instant-snapshots-for-multi-terabyte-time-series-data-e1f3fb0e0282).
 * Easy operation. VictoriaMetrics consists of a single executable without external dependencies.
+* Supports metrics' ingestion via the following protocols:
+  * [Prometheus remote write API](https://prometheus.io/docs/prometheus/latest/configuration/configuration/#remote_write)
+  * [InfluxDB line protocol](https://docs.influxdata.com/influxdb/v1.7/write_protocols/line_protocol_tutorial/)
+  * [Graphite plaintext protocol](https://graphite.readthedocs.io/en/latest/feeding-carbon.html) if `-graphiteListenAddr` is set.
