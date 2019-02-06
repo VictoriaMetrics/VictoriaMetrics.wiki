@@ -1,6 +1,6 @@
 Single-server VictoriaMetrics is available in [binary releases](https://github.com/VictoriaMetrics/VictoriaMetrics/releases) and in [docker images](https://hub.docker.com/r/valyala/victoria-metrics/).
 
-It supports all the features as SaaS except of:
+It supports all the [SaaS features](https://github.com/VictoriaMetrics/VictoriaMetrics) except of:
 * Clustering - it runs on a single server
 * Multi-tenancy - it stores all the data in a single datastore with the given `-retentionPeriod`
 
