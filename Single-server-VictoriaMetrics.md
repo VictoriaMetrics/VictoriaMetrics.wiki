@@ -112,7 +112,7 @@ Create [Prometheus datasource](http://docs.grafana.org/features/datasources/prom
 http://<victoriametrics-addr>:8428
 ```
 
-Substitute `<victoriametrics-addr>` with the hostname of IP address of VictoriaMetrics.
+Substitute `<victoriametrics-addr>` with the hostname or IP address of VictoriaMetrics.
 
 Then build graphs with the created datasource using [Prometheus query language](https://prometheus.io/docs/prometheus/latest/querying/basics/).
 VictoriaMetrics supports native PromQL and [extends it with useful features](ExtendedPromQL).
