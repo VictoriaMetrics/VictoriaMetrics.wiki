@@ -1,4 +1,4 @@
-#### Production SaaS is in development at the moment. Use [free single-node VictoriaMetrics](Single-server-VictoriaMetrics) or try [SaaS playground](https://play.victoriametrics.com).
+#### Production SaaS is in development at the moment. Use [free single-node VictoriaMetrics](Single-server-VictoriaMetrics) or try [SaaS playground](https://play.victoriametrics.com/signIn).
 
 1. Go to [VictoriaMetrics](https://victoriametrics.com).
 2. Log in with either Google account or Github account. The associated VictoriaMetrics account will be created for you.
