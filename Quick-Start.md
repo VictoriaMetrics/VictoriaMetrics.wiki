@@ -1,4 +1,6 @@
-1. Go to [VictoriaMetrics](https://victoriametrics.com/signIn).
+#### Production SaaS is in development at the moment. Use [free single-node VictoriaMetrics](Single-server-VictoriaMetrics) or try [SaaS playground](https://play.victoriametrics.com).
+
+1. Go to [VictoriaMetrics](https://victoriametrics.com).
 2. Log in with either Google account or Github account. The associated VictoriaMetrics account will be created for you.
 3. Click the `default acc.` in order to go to `Projects` page for this account.
 4. Click the `Create` button in order to create new project.
@@ -11,5 +13,3 @@
     Prometheus continues writing data into local storage after adding `remote_write` section into config. So your local data isn't lost after enabling VictoriaMetrics remote storage.
 8. Create new [datasource in Grafana for Prometheus](http://docs.grafana.org/features/datasources/prometheus/) using the corresponding url from `Tokens` page.
 9. Switch to new datasource and explore graphs built from your data stored in VictoriaMetrics.
-
-There is also [a free single-server VictoriaMetrics](https://github.com/VictoriaMetrics/VictoriaMetrics/releases) which may be installed on your hardware.
