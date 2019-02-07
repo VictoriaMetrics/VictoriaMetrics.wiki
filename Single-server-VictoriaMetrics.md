@@ -7,7 +7,7 @@ It supports all the [SaaS features](https://github.com/VictoriaMetrics/VictoriaM
 
 ### Prominent features
 
-* Supports [Prometheus querying API](https://prometheus.io/docs/prometheus/latest/querying/api/), so can be queried by Prometheus datasource in Grafana.
+* Supports [Prometheus querying API](https://prometheus.io/docs/prometheus/latest/querying/api/), so it can be queried by Prometheus datasource in Grafana.
 * High performance and good scalability for both [inserts](https://medium.com/@valyala/high-cardinality-tsdb-benchmarks-victoriametrics-vs-timescaledb-vs-influxdb-13e6ee64dd6b) and [selects](https://medium.com/@valyala/when-size-matters-benchmarking-victoriametrics-vs-timescale-and-influxdb-6035811952d4). Outperforms InfluxDB and TimescaleDB.
 * [Uses 10x less RAM than InfluxDB](https://medium.com/@valyala/insert-benchmarks-with-inch-influxdb-vs-victoriametrics-e31a41ae2893) when working with millions of unique time series (aka high cardinality).
 * High data compression, so more metric values may be crammed into a limited storage comparing to TimescaleDB and InfluxDB.
@@ -27,6 +27,9 @@ It supports all the [SaaS features](https://github.com/VictoriaMetrics/VictoriaM
 
 ### Operation
 
+
+#### How to start VictoriaMetrics
+
 Just start VictoriaMetrics executable or docker image with the desired command-line flags.
 
 The following command line flags are used the most:
@@ -37,6 +40,15 @@ The following command line flags are used the most:
 * `-graphiteListenAddr` - TCP and UDP address to listen to for Graphite data. By default it is disabled.
 
 Pass `-help` to see all the available flags with description and default values.
+
+
+#### How to apply new config / upgrade VictoriaMetrics?
+
+VictoriaMetrics must be restarted in order to upgrade or apply new config:
+
+1) Send `SIGINT` signal to VictoriaMetrics process in order to gracefully stop it.
+2) Wait until the process stops. This can take a few seconds.
+3) Start the upgraded VictoriaMetrics with new config.
 
 
 #### Prometheus setup
