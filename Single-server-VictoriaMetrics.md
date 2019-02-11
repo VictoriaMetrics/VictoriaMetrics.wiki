@@ -1,6 +1,11 @@
-Free single-node VictoriaMetrics is available in [binary releases](https://github.com/VictoriaMetrics/VictoriaMetrics/releases) and in [docker images](https://hub.docker.com/r/valyala/victoria-metrics/).
+### Free single-node VictoriaMetrics
 
-It supports all the [SaaS features](https://github.com/VictoriaMetrics/VictoriaMetrics) except of:
+VictoriaMetrics is a long-term remote storage for Prometheus.
+
+VictoriaMetrics is available in [binary releases](https://github.com/VictoriaMetrics/VictoriaMetrics/releases)
+and in [docker images](https://hub.docker.com/r/valyala/victoria-metrics/).
+
+Single-node version supports all the [SaaS features](https://github.com/VictoriaMetrics/VictoriaMetrics) except of:
 * Clustering - it runs on a single server
 * Multi-tenancy - it stores all the data in a single datastore with the given `-retentionPeriod`
 
@@ -12,11 +17,11 @@ It supports all the [SaaS features](https://github.com/VictoriaMetrics/VictoriaM
 * [Uses 10x less RAM than InfluxDB](https://medium.com/@valyala/insert-benchmarks-with-inch-influxdb-vs-victoriametrics-e31a41ae2893) when working with millions of unique time series (aka high cardinality).
 * High data compression, so more metric values may be crammed into a limited storage comparing to TimescaleDB and InfluxDB.
 * Optimized for storage with high-latency IO and low iops (HDD and network storage in AWS, Google Cloud, Microsoft Azure, etc). See [graphs from these benchmarks](https://medium.com/@valyala/high-cardinality-tsdb-benchmarks-victoriametrics-vs-timescaledb-vs-influxdb-13e6ee64dd6b).
-* Easy backups from [instant snapshots](https://medium.com/@valyala/how-victoriametrics-makes-instant-snapshots-for-multi-terabyte-time-series-data-e1f3fb0e0282).
 * Easy operation:
   * VictoriaMetrics consists of a single executable without external dependencies.
   * All the configuration is done via explicit command-line flags.
   * All the data is stored in a single directory pointed by `-storageDataPath` flag.
+  * Easy backups from [instant snapshots](https://medium.com/@valyala/how-victoriametrics-makes-instant-snapshots-for-multi-terabyte-time-series-data-e1f3fb0e0282).
 * Storage is protected from corruption on unclean shutdown (i.e. hardware reset or `kill -9`) thanks to [the architecture](https://medium.com/@valyala/how-victoriametrics-makes-instant-snapshots-for-multi-terabyte-time-series-data-e1f3fb0e0282).
 * Supports metrics' ingestion via the following protocols:
   * [Prometheus remote write API](https://prometheus.io/docs/prometheus/latest/configuration/configuration/#remote_write)
