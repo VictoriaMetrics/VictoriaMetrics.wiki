@@ -186,6 +186,8 @@ Rough estimation of the required resources:
 
 * RAM size: less than 1KB per active time series. So, ~1GB of RAM is required for 1M active time series.
   Time series is considered active if new data points have been added to it recently or if it has been recently queried.
+  VictoriaMetrics stores various caches in RAM. Memory size for these caches may be limited with `-memory.allowedPercent` flag.
+  By default it may use up to 80% of server's RAM for caches (`-memory.allowedPercent=80`).
 * CPU cores: a CPU core per 300K inserted data points per second. So, ~4 CPU cores are required for processing
   the insert stream of 1M data points per second.
 * Storage size: less than a byte per data point on average. So, ~260GB is required for storing a month-long insert stream
