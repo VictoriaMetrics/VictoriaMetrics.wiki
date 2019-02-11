@@ -184,7 +184,7 @@ with scrape intervals exceeding `5m`.
 
 Rough estimation of the required resources:
 
-* RAM size: less than 1KB per active time series. So, ~1GB RAM of RAM is needed for 1M active time series.
+* RAM size: less than 1KB per active time series. So, ~1GB of RAM is required for 1M active time series.
   Time series is considered active if new data points have been added to it recently or if it has been recently queried.
 * CPU cores: a CPU core per 300K inserted data points per second. So, ~4 CPU cores are required for processing
   the insert stream of 1M data points per second.
