@@ -178,3 +178,16 @@ Optional `start` and `end` args may be added to the request in order to scrape t
 on the interval `[now - max_lookback ... now]` is scraped for each time series. Default value for `max_lookback` is `5m` (5 minutes), but can be overriden.
 For instance, `/federate?match[]=up&max_lookback=1h` would return last points on the `[now - 1h ... now]` interval. This may be useful for time series federation
 with scrape intervals exceeding `5m`.
+
+
+#### Capacity planning
+
+Rough estimation of the required resources:
+
+* RAM size: less than 1KB per active time series. So, ~1GB RAM of RAM is needed for 1M active time series.
+  Time series is considered active if new data points have been added to it recently or if it has been recently queried.
+* CPU cores: a CPU core per 300K inserted data points per second. So, ~4 CPU cores are required for processing
+  the insert stream of 1M data points per second.
+* Storage size: less than a byte per data point on average. So, ~260GB is required for storing a month-long insert stream
+  of 100K data points per second.
+  The actual storage size heavily depends on data randomness (entropy). Higher randomness means higher storage size requirements.
