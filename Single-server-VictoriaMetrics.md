@@ -49,7 +49,7 @@ Pass `-help` to see all the available flags with description and default values.
 
 Add the following lines to Prometheus config file (it is usually located at `/etc/prometheus/prometheus.yml`):
 
-```
+```yml
 remote_write:
   - url: http://<victoriametrics-addr>:8428/api/v1/write
     queue_config:
@@ -63,11 +63,15 @@ Then apply the new config via the following command:
 kill -HUP `pidof prometheus`
 ```
 
+Prometheus writes incoming data to local storage and to remote storage in parallel.
+This means the data remains available in local storage for `--storage.tsdb.retention.time` duration
+if remote storage stops working.
+
 If you plan sending data to VictoriaMetrics from multiple Prometheus instances, then add the following lines into `global` section
 of [Prometheus config](https://prometheus.io/docs/prometheus/latest/configuration/configuration/#configuration-file):
 
-```
-  # These lines must be added into `global` section
+```yml
+global:
   external_labels:
     datacenter: dc-123
 ```
@@ -196,3 +200,30 @@ Rough estimation of the required resources:
 * Storage size: less than a byte per data point on average. So, ~260GB is required for storing a month-long insert stream
   of 100K data points per second.
   The actual storage size heavily depends on data randomness (entropy). Higher randomness means higher storage size requirements.
+
+
+#### High availability
+
+1) Install multiple VictoriaMetrics instances in distinct datacenters
+2) Add these addresses to `remote_write` section in Prometheus config:
+
+```yml
+remote_write:
+  - url: http://<victoriametrics-addr-1>:8428/api/v1/write
+    queue_config:
+      max_samples_per_send: 10000
+  # ...
+  - url: http://<victoriametrics-addr-N>:8428/api/v1/write
+    queue_config:
+      max_samples_per_send: 10000
+```
+
+3) Apply the updated config:
+
+```
+kill -HUP `pidof prometheus`
+```
+
+4) Now Prometheus should write data into all the configured `remote_write` urls in parallel.
+5) Set up [Promxy](https://github.com/jacksontj/promxy) in front of all the VictoriaMetrics replicas.
+6) Set up Prometheus datasource in Grafana that points to Promxy.
