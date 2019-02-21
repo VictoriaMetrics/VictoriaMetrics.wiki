@@ -204,8 +204,8 @@ Rough estimation of the required resources:
 
 ### High availability
 
-1) Install multiple VictoriaMetrics instances in distinct datacenters
-2) Add these addresses to `remote_write` section in Prometheus config:
+1) Install multiple VictoriaMetrics instances in distinct datacenters.
+2) Add addresses of these instances to `remote_write` section in Prometheus config:
 
 ```yml
 remote_write:
