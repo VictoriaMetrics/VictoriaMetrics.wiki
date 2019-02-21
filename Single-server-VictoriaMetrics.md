@@ -1,4 +1,4 @@
-### Free single-node VictoriaMetrics
+## Free single-node VictoriaMetrics
 
 VictoriaMetrics is a long-term remote storage for Prometheus. It is available in [binary releases](https://github.com/VictoriaMetrics/VictoriaMetrics/releases)
 and in [docker images](https://hub.docker.com/r/valyala/victoria-metrics/).
@@ -8,7 +8,7 @@ Single-node version supports all the [SaaS features](https://github.com/Victoria
 * Multi-tenancy - it stores all the data in a single datastore with the given `-retentionPeriod`
 
 
-### Prominent features
+## Prominent features
 
 * Supports [Prometheus querying API](https://prometheus.io/docs/prometheus/latest/querying/api/), so it can be queried by Prometheus datasource in Grafana.
 * High performance and good scalability for both [inserts](https://medium.com/@valyala/high-cardinality-tsdb-benchmarks-victoriametrics-vs-timescaledb-vs-influxdb-13e6ee64dd6b) and [selects](https://medium.com/@valyala/when-size-matters-benchmarking-victoriametrics-vs-timescale-and-influxdb-6035811952d4). Outperforms InfluxDB and TimescaleDB.
@@ -28,10 +28,10 @@ Single-node version supports all the [SaaS features](https://github.com/Victoria
     if `-graphiteListenAddr` is set.
 
 
-### Operation
+## Operation
 
 
-#### How to start VictoriaMetrics
+### How to start VictoriaMetrics
 
 Just start VictoriaMetrics executable or docker image with the desired command-line flags.
 
@@ -45,7 +45,7 @@ The following command line flags are used the most:
 Pass `-help` to see all the available flags with description and default values.
 
 
-#### Prometheus setup
+### Prometheus setup
 
 Add the following lines to Prometheus config file (it is usually located at `/etc/prometheus/prometheus.yml`):
 
@@ -81,7 +81,7 @@ The label name may be arbitrary - `datacenter` is just an example. The label val
 across Prometheus instances, so time series may be filtered and grouped by this label.
 
 
-#### Grafana setup
+### Grafana setup
 
 Create [Prometheus datasource](http://docs.grafana.org/features/datasources/prometheus/) in Grafana with the following Url:
 
@@ -95,7 +95,7 @@ Then build graphs with the created datasource using [Prometheus query language](
 VictoriaMetrics supports native PromQL and [extends it with useful features](ExtendedPromQL).
 
 
-#### How to send data from InfluxDB-compatible agents such as [Telegraf](https://www.influxdata.com/time-series-platform/telegraf/)?
+### How to send data from InfluxDB-compatible agents such as [Telegraf](https://www.influxdata.com/time-series-platform/telegraf/)?
 
 Just use `http://<victoriametric-addr>:8428` url instead of InfluxDB url in agents' configs.
 For instance, put the following lines into `Telegraf` config, so it sends data to VictoriaMetrics instead of InfluxDB:
@@ -108,7 +108,7 @@ For instance, put the following lines into `Telegraf` config, so it sends data t
 Do not forget substituting `<victoriametrics-addr>` with the real address where VictoriaMetrics runs.
 
 
-#### How to send data from Graphite-compatible agents such as [StatsD](https://github.com/etsy/statsd)?
+### How to send data from Graphite-compatible agents such as [StatsD](https://github.com/etsy/statsd)?
 
 1) Enable Graphite receiver in VictoriaMetrics by setting `-graphiteListenAddr` command line flag. For instance,
 the following command will enable Graphite receiver in VictoriaMetrics on TCP and UDP port `2003`:
@@ -121,7 +121,7 @@ the following command will enable Graphite receiver in VictoriaMetrics on TCP an
 to the VictoriaMetrics host in `StatsD` configs.
 
 
-#### How to apply new config / upgrade VictoriaMetrics?
+### How to apply new config / upgrade VictoriaMetrics?
 
 VictoriaMetrics must be restarted in order to upgrade or apply new config:
 
@@ -130,7 +130,7 @@ VictoriaMetrics must be restarted in order to upgrade or apply new config:
 3) Start the upgraded VictoriaMetrics with new config.
 
 
-#### How to work with snapshots?
+### How to work with snapshots?
 
 Navigate to `http://<victoriametrics-addr>:8428/snapshot/create` in order to create an instant snapshot.
 The page will return the following JSON response:
@@ -151,7 +151,7 @@ to delete `<snapshot-name>` snapshot.
 Navigate to `http://<victoriametrics-addr>:8428/snapshot/delete_all` in order to delete all the snapshots.
 
 
-#### How to delete time series?
+### How to delete time series?
 
 Send a request to `http://<victoriametrics-addr>:8428/api/v1/admin/tsdb/delete_series?match[]=<timeseries_selector_for_delete>`,
 where `<timeseries_selector_for_delete>` may contain any [time series selector](https://prometheus.io/docs/prometheus/latest/querying/basics/#time-series-selectors)
@@ -159,7 +159,7 @@ for metrics to delete. After that all the time series matching the given selecto
 the deleted time series isn't freed instantly - it is freed during subsequent merges of data files.
 
 
-#### How to export time series?
+### How to export time series?
 
 Send a request to `http://<victoriametrics-addr>:8428/api/v1/export?match[]=<timeseries_selector_for_export>`,
 where `<timeseries_selector_for_export>` may contain any [time series selector](https://prometheus.io/docs/prometheus/latest/querying/basics/#time-series-selectors)
@@ -175,7 +175,7 @@ Optional `start` and `end` args may be added to the request in order to limit th
 unix timestamp in seconds or [RFC3339](https://www.ietf.org/rfc/rfc3339.txt) values.
 
 
-#### Federation
+### Federation
 
 VictoriaMetrics exports [Prometheus-compatible federation data](https://prometheus.io/docs/prometheus/latest/federation/)
 at `http://<victoriametrics-addr>:8428/federate?match[]=<timeseries_selector_for_federation>`.
@@ -187,7 +187,7 @@ For instance, `/federate?match[]=up&max_lookback=1h` would return last points on
 with scrape intervals exceeding `5m`.
 
 
-#### Capacity planning
+### Capacity planning
 
 Rough estimation of the required resources:
 
@@ -202,7 +202,7 @@ Rough estimation of the required resources:
   The actual storage size heavily depends on data randomness (entropy). Higher randomness means higher storage size requirements.
 
 
-#### High availability
+### High availability
 
 1) Install multiple VictoriaMetrics instances in distinct datacenters
 2) Add these addresses to `remote_write` section in Prometheus config:
