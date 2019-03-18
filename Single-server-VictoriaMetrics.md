@@ -195,7 +195,6 @@ Rough estimation of the required resources:
 * RAM size: less than 1KB per active time series. So, ~1GB of RAM is required for 1M active time series.
   Time series is considered active if new data points have been added to it recently or if it has been recently queried.
   VictoriaMetrics stores various caches in RAM. Memory size for these caches may be limited with `-memory.allowedPercent` flag.
-  By default it may use almost all the server's RAM for caches (see default value for `-memory.allowedPercent`).
 * CPU cores: a CPU core per 300K inserted data points per second. So, ~4 CPU cores are required for processing
   the insert stream of 1M data points per second.
 * Storage size: less than a byte per data point on average. So, ~260GB is required for storing a month-long insert stream
@@ -237,3 +236,12 @@ Just start multiple VictoriaMetrics instances with distinct values for the follo
 * `-retentionPeriod`
 * `-storageDataPath`, so the data for each retention period is saved in a separate directory
 * `-httpListenAddr`, so clients may reach VictoriaMetrics instance with proper retention
+
+
+### Cluster version
+
+Though single-node VictoriaMetrics cannot scale to multiple nodes, it is optimized for resource usage - storage size / bandwidth / IOPS, RAM, CPU.
+This means that a single-node VictoriaMetrics may scale vertically and substitute moderately sized cluster built with competing solutions
+such as Thanos, Uber M3, InfluxDB or TimescaleDB.
+So try single-node VictoriaMetrics at first and then [contact us](mailto:info@victoriametrics.com) for cluster version of VictoriaMetrics
+if you still need horizontally scalable long-term remote storage for really large Prometheus deployments.
