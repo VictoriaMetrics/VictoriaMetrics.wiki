@@ -32,6 +32,24 @@ Single-node version supports all the [SaaS features](https://github.com/Victoria
 ## Operation
 
 
+### Table of contents
+
+* [How to start VictoriaMetrics](#how-to-start-victoriametrics)
+* [Prometheus setup](#prometheus-setup)
+* [Grafana setup](#grafana-setup)
+* [How to send data from InfluxDB-compatible agents such as Telegraf](#how-to-send-data-from-influxdb-compatible-agents-such-as-telegraf)
+* [How to send data from Graphite-compatible agents such as StatsD](#how-to-send-data-from-graphite-compatible-agents-such-as-statsd)
+* [How to apply new config / ugrade VictoriaMetrics](#how-to-apply-new-config--upgrade-victoriametrics)
+* [How to work with snapshots](#how-to-work-with-snapshots)
+* [How to delete time series](#how-to-delete-time-series)
+* [How to export time series](#how-to-export-time-series)
+* [Federation](#federation)
+* [Capacity planning](#capacity-planning)
+* [High Availability](#high-availability)
+* [Multiple retentions](#multiple-retentions)
+* [Cluster Version](#cluster-version)
+
+
 ### How to start VictoriaMetrics
 
 Just start VictoriaMetrics executable or docker image with the desired command-line flags.
