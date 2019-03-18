@@ -47,7 +47,7 @@ Single-node version supports all the [SaaS features](https://github.com/Victoria
 * [Capacity planning](#capacity-planning)
 * [High Availability](#high-availability)
 * [Multiple retentions](#multiple-retentions)
-* [Cluster Version](#cluster-version)
+* [Scalability and cluster Version](#scalability-and-cluster-version)
 
 
 ### How to start VictoriaMetrics
@@ -256,10 +256,11 @@ Just start multiple VictoriaMetrics instances with distinct values for the follo
 * `-httpListenAddr`, so clients may reach VictoriaMetrics instance with proper retention
 
 
-### Cluster version
+### Scalability and cluster version
 
 Though single-node VictoriaMetrics cannot scale to multiple nodes, it is optimized for resource usage - storage size / bandwidth / IOPS, RAM, CPU.
 This means that a single-node VictoriaMetrics may scale vertically and substitute moderately sized cluster built with competing solutions
 such as Thanos, Uber M3, InfluxDB or TimescaleDB.
+
 So try single-node VictoriaMetrics at first and then [contact us](mailto:info@victoriametrics.com) for cluster version of VictoriaMetrics
 if you still need horizontally scalable long-term remote storage for really large Prometheus deployments.
