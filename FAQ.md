@@ -70,15 +70,18 @@ VictoriaMetrics perfectly scales on multiple instances, so it should achieve `Nx
 
 ### What is the pricing for VictoriaMetrics?
 
-The pricing model will be `pay as you go`. The following resources will be paid:
-- Time series values pushed into VictoriaMetrics. The pricing will depend on data retention and precision - longer retention and higher precision cost more.
-- Time series values scanned during queries.
-- Outgoing bandwidth used for query results.
-- The number of stored unique timeseries.
+VictoriaMetrics is available in the following species:
 
-The pricing will be the lowest on the market thanks to cost-optimized VictoriaMetrics core.
+- On-prem cluster solution. [Contact us](mailto:info@victoriametrics.com) for pricing.
 
-There is also [free single-node VictoriaMetrics](https://github.com/VictoriaMetrics/VictoriaMetrics/wiki/Single-server-VictoriaMetrics),
+- SaaS. The pricing model for SaaS is `pay as you go`. The following resources are paid:
+
+  * Time series values pushed into VictoriaMetrics. The pricing depends on data retention and precision - longer retention and higher precision cost more.
+  * Time series values scanned during queries.
+  * Outgoing bandwidth used for query results.
+  * The number of stored unique timeseries.
+
+- [Free single-node VictoriaMetrics](https://github.com/VictoriaMetrics/VictoriaMetrics/wiki/Single-server-VictoriaMetrics),
 which may easily substitute moderately sized cluster built on competing solutions - Thanos, Uber M3, Cortex, InfluxDB or TimescaleDB.
 Just try it right now!
 
