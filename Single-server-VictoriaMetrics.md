@@ -51,6 +51,7 @@ Single-node version supports all the [SaaS features](https://github.com/Victoria
 * [High Availability](#high-availability)
 * [Multiple retentions](#multiple-retentions)
 * [Scalability and cluster Version](#scalability-and-cluster-version)
+* [Security](#security)
 
 
 ### How to start VictoriaMetrics
@@ -280,3 +281,11 @@ such as Thanos, Uber M3, InfluxDB or TimescaleDB.
 
 So try single-node VictoriaMetrics at first and then [contact us](mailto:info@victoriametrics.com) for cluster version of VictoriaMetrics
 if you still need horizontally scalable long-term remote storage for really large Prometheus deployments.
+
+
+### Security
+
+Do not forget protecting sensitive endpoints in VictoriaMetrics when exposing it to untrusted networks such as internet:
+
+* `-deleteAuthKey` for protecting `/api/v1/admin/tsdb/delete_series` endpoint. See [how to delete time series](#how-to-delete-time-series).
+* `-snapshotAuthKey` for protecting `/snapshot*` endpoints. See [how to work with snapshots](#how-to-work-with-snapshots).
