@@ -50,8 +50,9 @@ Single-node version supports all the [SaaS features](https://github.com/Victoria
 * [Capacity planning](#capacity-planning)
 * [High Availability](#high-availability)
 * [Multiple retentions](#multiple-retentions)
-* [Scalability and cluster Version](#scalability-and-cluster-version)
+* [Scalability and cluster version](#scalability-and-cluster-version)
 * [Security](#security)
+* [Reporting bugs](#reporting-bugs)
 
 
 ### How to start VictoriaMetrics
@@ -290,3 +291,8 @@ Consider setting the following command-line flags:
 
 * `-deleteAuthKey` for protecting `/api/v1/admin/tsdb/delete_series` endpoint. See [how to delete time series](#how-to-delete-time-series).
 * `-snapshotAuthKey` for protecting `/snapshot*` endpoints. See [how to work with snapshots](#how-to-work-with-snapshots).
+
+
+### Reporting bugs
+
+Report bugs [here](https://github.com/VictoriaMetrics/VictoriaMetrics/issues).
