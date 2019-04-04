@@ -304,7 +304,7 @@ For example, substitute `-graphiteListenAddr=:2003` with `-graphiteListenAddr=<i
 
 ### Tuning
 
-* There is no need in VictoriaMetrics tuning, since uses reasonable defaults for command-line flags,
+* There is no need in VictoriaMetrics tuning, since it uses reasonable defaults for command-line flags,
   which are automatically adjusted for the available CPU and RAM resources.
 * There is no need in Operating System tuning, since VictoriaMetrics is optimized for default OS settings.
   The only option is increasing the limit on [the number open files in the OS](https://medium.com/@muhammadtriwibowo/set-permanently-ulimit-n-open-files-in-ubuntu-4d61064429a),
