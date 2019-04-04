@@ -52,6 +52,7 @@ Single-node version supports all the [SaaS features](https://github.com/Victoria
 * [Multiple retentions](#multiple-retentions)
 * [Scalability and cluster version](#scalability-and-cluster-version)
 * [Security](#security)
+* [Tuning](#tuning)
 * [Reporting bugs](#reporting-bugs)
 
 
@@ -299,6 +300,15 @@ Consider setting the following command-line flags:
 
 Explicitly set internal network interface for TCP and UDP ports for data ingestion with Graphite and OpenTSDB formats.
 For example, substitute `-graphiteListenAddr=:2003` with `-graphiteListenAddr=<internal_iface_ip>:2003`.
+
+
+### Tuning
+
+* There is no need in VictoriaMetrics tuning, since uses reasonable defaults for command-line flags,
+  which are automatically adjusted for the available CPU and RAM resources.
+* There is no need in Operating System tuning, since VictoriaMetrics is optimized for default OS settings.
+  The only option is increasing the limit on [the number open files in the OS](https://medium.com/@muhammadtriwibowo/set-permanently-ulimit-n-open-files-in-ubuntu-4d61064429a),
+  so Prometheus instances could establish more connections to VictoriaMetrics.
 
 
 ### Reporting bugs
