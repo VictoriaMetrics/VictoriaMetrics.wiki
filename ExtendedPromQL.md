@@ -40,3 +40,4 @@ Try these extensions on [an editable Grafana dashboard](http://play-grafana.vict
 - `keep_last_value(q)` - fills missing data (gaps) in `q` with the previous value.
 - `distinct_over_time(m[d])` - returns distinct number of values for `m` data points over `d` duration.
 - `distinct(q)` - returns a time series with the number of unique values for each timestamp in `q`.
+- `rand()`, `rand_normal()` and `rand_exponential()` functions - for generating pseudo-random series with even, normal and exponential distribution.
