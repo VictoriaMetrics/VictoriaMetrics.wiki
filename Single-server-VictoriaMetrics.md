@@ -56,6 +56,7 @@ Single-node version supports all the [SaaS features](https://github.com/Victoria
 * [Scalability and cluster version](#scalability-and-cluster-version)
 * [Security](#security)
 * [Tuning](#tuning)
+* [Community](#community)
 * [Reporting bugs](#reporting-bugs)
 
 
@@ -320,6 +321,11 @@ For example, substitute `-graphiteListenAddr=:2003` with `-graphiteListenAddr=<i
   so Prometheus instances could establish more connections to VictoriaMetrics.
 
 
+### Community
+
+Feel free asking any questions regarding VictoriaMetrics [here](https://groups.google.com/forum/#!forum/victorametrics-users).
+
+
 ### Reporting bugs
 
-Report bugs [here](https://github.com/VictoriaMetrics/VictoriaMetrics/issues).
+Report bugs and propose new features [here](https://github.com/VictoriaMetrics/VictoriaMetrics/issues).
