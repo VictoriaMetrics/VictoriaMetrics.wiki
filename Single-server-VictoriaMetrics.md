@@ -32,6 +32,7 @@ Single-node version supports all the [SaaS features](https://github.com/Victoria
   * [Graphite plaintext protocol](https://graphite.readthedocs.io/en/latest/feeding-carbon.html) with [tags](https://graphite.readthedocs.io/en/latest/tags.html#carbon)
     if `-graphiteListenAddr` is set.
   * [OpenTSDB put message](http://opentsdb.net/docs/build/html/api_telnet/put.html) if `-opentsdbListenAddr` is set.
+* Ideally fits for huge amounts of time series data from IoT sensors, connected car sensors and industrial sensors.
 
 
 ## Operation
