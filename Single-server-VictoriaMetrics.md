@@ -56,6 +56,7 @@ Single-node version supports all the [SaaS features](https://github.com/Victoria
 * [Scalability and cluster version](#scalability-and-cluster-version)
 * [Security](#security)
 * [Tuning](#tuning)
+* [Troubleshooting](#troubleshooting)
 * [Community](#community)
 * [Reporting bugs](#reporting-bugs)
 
@@ -319,6 +320,16 @@ For example, substitute `-graphiteListenAddr=:2003` with `-graphiteListenAddr=<i
 * There is no need in Operating System tuning, since VictoriaMetrics is optimized for default OS settings.
   The only option is increasing the limit on [the number open files in the OS](https://medium.com/@muhammadtriwibowo/set-permanently-ulimit-n-open-files-in-ubuntu-4d61064429a),
   so Prometheus instances could establish more connections to VictoriaMetrics.
+
+
+### Troubleshooting
+
+* If VictoriaMetrics works slowly and eats more than a CPU core per 100K ingested data points per second,
+  then it is likely you have too many active time series for the current amount of RAM.
+  It is recommended increasing the amount of RAM on the node with VictoriaMetrics in order to improve
+  ingestion performance.
+  Another option is to increase `-memory.allowedPercent` command-line flag value. Be careful with this
+  option, since too big value for `-memory.allowedPercent` may result in high I/O usage.
 
 
 ### Community
