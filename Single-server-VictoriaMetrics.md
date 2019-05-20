@@ -57,6 +57,7 @@ Single-node version supports all the [SaaS features](https://github.com/Victoria
 * [Scalability and cluster version](#scalability-and-cluster-version)
 * [Security](#security)
 * [Tuning](#tuning)
+* [Monitoring](#monitoring)
 * [Troubleshooting](#troubleshooting)
 * [Community](#community)
 * [Reporting bugs](#reporting-bugs)
@@ -321,6 +322,13 @@ For example, substitute `-graphiteListenAddr=:2003` with `-graphiteListenAddr=<i
 * There is no need in Operating System tuning, since VictoriaMetrics is optimized for default OS settings.
   The only option is increasing the limit on [the number open files in the OS](https://medium.com/@muhammadtriwibowo/set-permanently-ulimit-n-open-files-in-ubuntu-4d61064429a),
   so Prometheus instances could establish more connections to VictoriaMetrics.
+
+
+### Monitoring
+
+VictoriaMetrics exports internal metrics in Prometheus format on the `/metrics` page.
+Add this page to Prometheus' scrape config in order to collect VictoriaMetrics metrics.
+There is [an official Grafana dashboard for single-node VictoriaMetrics](https://grafana.com/dashboards/10229).
 
 
 ### Troubleshooting
