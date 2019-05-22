@@ -1,5 +1,4 @@
-#### Production SaaS isn't ready yet. Use [single-node version](Single-server-VictoriaMetrics),
-[cluster version](https://github.com/VictoriaMetrics/VictoriaMetrics/tree/cluster) or try [SaaS playground](https://play.victoriametrics.com/signIn).
+### Production SaaS isn't ready yet. Use [single-node version](Single-server-VictoriaMetrics), [cluster version](https://github.com/VictoriaMetrics/VictoriaMetrics/tree/cluster) or try [SaaS playground](https://play.victoriametrics.com/signIn).
 
 1. Go to [VictoriaMetrics](https://victoriametrics.com).
 2. Log in with either Google account or Github account. The associated VictoriaMetrics account will be created for you.
