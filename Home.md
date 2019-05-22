@@ -5,5 +5,6 @@
 * [Grafana playground](http://play-grafana.victoriametrics.com:3000/d/4ome8yJmz/node-exporter-on-victoriametrics-demo)
 * [Extended PromQL](ExtendedPromQL)
 * [FAQ](FAQ)
-* [Single-server VictoriaMetrics](Single-server-VictoriaMetrics)
+* [Single-node version](Single-server-VictoriaMetrics)
+* [Cluster version](https://github.com/VictoriaMetrics/VictoriaMetrics/tree/cluster)
 * [Articles](Articles)
