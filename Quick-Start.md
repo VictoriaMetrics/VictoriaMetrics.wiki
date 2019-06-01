@@ -1,15 +1,24 @@
-### Production SaaS isn't ready yet. Use [single-node version](Single-server-VictoriaMetrics), [cluster version](https://github.com/VictoriaMetrics/VictoriaMetrics/tree/cluster) or try [SaaS playground](https://play.victoriametrics.com/signIn).
+1. Download the latest VictoriaMetrics release from [releases page](https://github.com/VictoriaMetrics/VictoriaMetrics/releases),
+   from [Docker hub](https://hub.docker.com/r/valyala/victoria-metrics/)
+   or [build it from sources](https://github.com/VictoriaMetrics/VictoriaMetrics/wiki/Single-server-VictoriaMetrics#how-to-build-from-sources).
 
-1. Go to [VictoriaMetrics](https://victoriametrics.com).
-2. Log in with either Google account or Github account. The associated VictoriaMetrics account will be created for you.
-3. Click the `default acc.` in order to go to `Projects` page for this account.
-4. Click the `Create` button in order to create new project.
-5. Give your project a name, choose desired retention and precision, then click `Create`. Lower retention and lower precision cost less, since they require less storage.
-6. Click the `Tokens` button in order to see [Prometheus remote write URL](https://prometheus.io/docs/prometheus/latest/configuration/configuration/#%3Cremote_write%3E) and [URL for Prometheus datasource in Grafana](http://docs.grafana.org/features/datasources/prometheus/).
-7. Put `remote_write` url into your Prometheus config according to [these rules](https://prometheus.io/docs/prometheus/latest/configuration/configuration/#%3Cremote_write%3E) and send `SIGHUP` to `prometheus` process, so it reloads config:
-    ```
-    kill -HUP `pidof prometheus`
-    ```
-    Prometheus continues writing data into local storage after adding `remote_write` section into config. So your local data isn't lost after enabling VictoriaMetrics remote storage.
-8. Create new [datasource in Grafana for Prometheus](http://docs.grafana.org/features/datasources/prometheus/) using the corresponding url from `Tokens` page.
-9. Switch to new datasource and explore graphs built from your data stored in VictoriaMetrics.
+2. Run the binary or Docker image with the desired command-line flags. Pass `-help` in order to see description for all the available flags
+   and their default values. Default flag values should fit the majoirty of cases. The minimum required flags to configure are:
+
+   * `-storageDataPath` - path to directory where VictoriaMetrics stores all the data.
+   * `-retentionPeriod` - data retention in months.
+
+   For instance:
+
+   `./victoria-metrics-prod -storageDataPath=/var/lib/victoria-metrics-data -retentionPeriod=3`
+
+   See [these instructions](https://github.com/VictoriaMetrics/VictoriaMetrics/issues/43) in order to configure VictoriaMetrics as OS service.
+
+3. Configure all the Prometheus instances to write data to VictoriaMetrics.
+   See [these instructions](https://github.com/VictoriaMetrics/VictoriaMetrics/wiki/Single-server-VictoriaMetrics#prometheus-setup).
+
+4. Configure Grafana to query VictoriaMetrics instead of Prometheus.
+   See [these instructions](https://github.com/VictoriaMetrics/VictoriaMetrics/wiki/Single-server-VictoriaMetrics#grafana-setup).
+
+
+There is also [cluster version](https://github.com/VictoriaMetrics/VictoriaMetrics/tree/cluster) and [SaaS playground](https://play.victoriametrics.com/signIn).
