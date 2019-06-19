@@ -6,5 +6,5 @@
 * [Extended PromQL](ExtendedPromQL)
 * [FAQ](FAQ)
 * [Single-node version](Single-server-VictoriaMetrics)
-* [Cluster version](https://github.com/VictoriaMetrics/VictoriaMetrics/tree/cluster)
+* [Cluster version](Cluster-VictoriaMetrics)
 * [Articles](Articles)
