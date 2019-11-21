@@ -1,11 +1,11 @@
 ## Release version and Docker images
 
 1. Create release tag with `git tag v1.xx.y`.
-2. Run `make release` for creating `*.tar.gz` release archive inside `bin` directory.
+2. Run `make release` for creating `*.tar.gz` release archive with the corresponding `_checksums.txt` inside `bin` directory.
 3. Run `make publish` for creating and publishing Docker images.
 4. Push release tag to https://github.com/VictoriaMetrics/VictoriaMetrics : `git push origin v1.xx.y`.
 5. Go to https://github.com/VictoriaMetrics/VictoriaMetrics/releases , create new release from the pushed tag on step 4
-   and upload `*.tar.gz` archive from step 2.
+   and upload `*.tar.gz` archive with the corresponding `_checksums.txt` from step 2.
 
 
 ## Helm Charts
