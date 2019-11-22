@@ -1,0 +1,5 @@
+- [victoriametrics.com](https://victoriametrics.com/)
+- [blog](https://medium.com/@valyala)
+- [twitter](https://twitter.com/MetricsVictoria)
+- [slack](http://slack.victoriametrics.com/)
+- [contact us](mailto:info@victoriametrics.com)
