@@ -1,9 +1,24 @@
+---
+sort: 6
+weight: 6
+title: VictoriaLogs changelog
+menu:
+  docs:
+    identifier: "victorialogs-changelog"
+    parent: "victorialogs"
+    weight: 6
+aliases:
+- /VictoriaLogs/CHANGELOG.html
+---
+
 # VictoriaLogs changelog
 
 The following `tip` changes can be tested by building VictoriaLogs from the latest commit of [VictoriaMetrics](https://github.com/VictoriaMetrics/VictoriaMetrics/) repository
 according to [these docs](https://docs.victoriametrics.com/VictoriaLogs/QuickStart.html#building-from-source-code)
 
 ## tip
+
+## [v0.4.1](https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v0.4.1-victorialogs)
 
 * BUGFIX: fix the free space verification process in VictoriaLogs that was erroneously shifting to read-only mode, despite there being sufficient free space available. See [this](https://github.com/VictoriaMetrics/VictoriaMetrics/issues/5112) issue.
 
