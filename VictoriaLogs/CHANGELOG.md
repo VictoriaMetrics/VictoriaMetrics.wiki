@@ -1,12 +1,12 @@
 ---
-sort: 6
-weight: 6
+sort: 7
+weight: 7
 title: VictoriaLogs changelog
 menu:
   docs:
     identifier: "victorialogs-changelog"
     parent: "victorialogs"
-    weight: 6
+    weight: 7
 aliases:
 - /VictoriaLogs/CHANGELOG.html
 ---
@@ -19,6 +19,8 @@ according to [these docs](https://docs.victoriametrics.com/VictoriaLogs/QuickSta
 ## tip
 
 ## [v0.4.1](https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v0.4.1-victorialogs)
+
+Released at 2023-10-04
 
 * BUGFIX: fix the free space verification process in VictoriaLogs that was erroneously shifting to read-only mode, despite there being sufficient free space available. See [this](https://github.com/VictoriaMetrics/VictoriaMetrics/issues/5112) issue.
 
