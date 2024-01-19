@@ -1,13 +1,13 @@
 ---
 title: vmanomaly overview
-weight: 4
-
+weight: 1
+sort: 1
 menu:
   docs:
-    parent: 'victoriametrics'
-    sort: 0
-    weight: 0
-
+    identifier: "vmanomaly-overview"
+    parent: 'anomaly-detection'
+    weight: 1
+    title: Overview
 aliases:
 - /anomaly-detection.html
 ---
